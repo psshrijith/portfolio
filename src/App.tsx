@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
+import Hero from './components/Hero';
 import AboutMe from "./components/AboutMe";
 import Skills from './components/Skills';
 import ContactDetails from './components/ContactDetails';
 import Headers from './components/Headers';
 import Projects from './components/Projects';
 import Footer from './components/Footer';
-import Loading from './components/Loading';
+import { MotionConfig } from 'framer-motion';
 
 type ThemeMode = 'light' | 'dark';
 
 const THEME_STORAGE_KEY = 'portfolio-theme';
-
-const TIMEOUT = 1000;
 
 const playThemeSwitchSound = async (nextTheme: ThemeMode, audioContextRef: MutableRefObject<AudioContext | null>) => {
     if (typeof window === 'undefined') {
@@ -65,16 +64,8 @@ const getInitialTheme = (): ThemeMode => {
 };
 
 function App() {
-    const [isLoading, setIsLoading] = useState(true);
     const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
     const audioContextRef = useRef<AudioContext | null>(null);
-
-    useEffect(() => {
-        const timer = window.setTimeout(() => {
-            setIsLoading(false);
-        }, TIMEOUT);
-        return () => window.clearTimeout(timer);
-    }, []);
 
     useEffect(() => {
         document.documentElement.dataset.theme = theme;
@@ -86,38 +77,24 @@ function App() {
         }
     }, [theme]);
 
-    if (isLoading) {
-        return <Loading />;
-    }
+    const toggleTheme = () => {
+        const nextTheme = theme === 'light' ? 'dark' : 'light';
+        setTheme(nextTheme);
+        void playThemeSwitchSound(nextTheme, audioContextRef);
+    };
 
     return (
-        <div className="relative min-h-screen overflow-hidden">
-            <div className="pointer-events-none absolute inset-0">
-                <div className="absolute left-[-8rem] top-[-8rem] h-72 w-72 rounded-full bg-blue-400/15 blur-3xl" />
-                <div className="absolute right-[-6rem] top-40 h-80 w-80 rounded-full bg-slate-500/10 blur-3xl" />
-                <div className="absolute bottom-[-10rem] left-1/3 h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-            </div>
-
-            <div className="relative z-10 pb-12 sm:pb-16">
-                <Headers
-                    theme={theme}
-                    onToggleTheme={() => {
-                        const nextTheme = theme === 'light' ? 'dark' : 'light';
-                        setTheme(nextTheme);
-                        void playThemeSwitchSound(nextTheme, audioContextRef);
-                    }}
-                />
-
-                <main className="space-y-8 sm:space-y-10 pt-6 sm:pt-8">
-                    <AboutMe />
-                    <Skills />
-                    <Projects />
-                    <ContactDetails />
-                </main>
-
-                <Footer />
-            </div>
-        </div>
+        <MotionConfig reducedMotion="user">
+            <Headers theme={theme} onToggleTheme={toggleTheme} />
+            <main>
+                <Hero />
+                <Projects />
+                <Skills />
+                <AboutMe />
+                <ContactDetails />
+            </main>
+            <Footer />
+        </MotionConfig>
     );
 }
 export default App;

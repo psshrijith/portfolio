@@ -1,150 +1,35 @@
 import { type ReactElement } from "react";
 import { FormattedMessage } from "react-intl";
-import { motion } from "framer-motion";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
-import { Contact } from "../data/contact";
+import { contactLinks, email } from "../data/contact";
 
 const ContactDetails = (): ReactElement => {
-    
     return (
-        <section id="contact" className="section-shell py-2 sm:py-4">
-            <div className="surface-panel p-6 sm:p-8 lg:p-10">
-                <div className="mb-8 max-w-3xl space-y-3">
-                    <p className="section-kicker">
-                        <FormattedMessage id="contact.kicker" />
-                    </p>
-
-                    <h2 className="section-title">
-                        <FormattedMessage id="contact.title" />
-                    </h2>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
-                    {Contact.map(
-                        (
-                            {
-                                icon,
-                                labelId,
-                                value,
-                                valueId,
-                                link,
-                                download,
-                            },
-                            index
-                        ) => (
-                            <motion.a
-                                key={labelId}
+        <section id="contact" className="bg-[var(--fill)] py-16 text-[var(--on-fill)] lg:py-24">
+            <div className="section-shell">
+                <h2 className="display max-w-4xl">
+                    <FormattedMessage id="contact.title" />
+                </h2>
+                <a
+                    href={`mailto:${email}`}
+                    className="mt-10 inline-block text-xl font-semibold break-all underline decoration-2 underline-offset-8 hover:decoration-4 focus-visible:outline-[var(--on-fill)] sm:text-3xl"
+                >
+                    {email}
+                </a>
+                <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-lg font-semibold">
+                    {contactLinks.map(({ icon, labelId, link, download }) => (
+                        <li key={labelId}>
+                            <a
                                 href={link}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{
-                                    duration: 0.5,
-                                    delay: index * 0.1,
-                                }}
-                                whileHover={{
-                                    y: -8,
-                                    scale: 1.02,
-                                }}
-                                whileTap={{
-                                    scale: 0.98,
-                                }}
-                                className="
-                                    group
-                                    relative
-                                    overflow-hidden
-                                    rounded-3xl
-                                    border
-                                    border-transparent
-                                    surface-card
-                                    p-6
-                                    transition-all
-                                    duration-300
-                                    hover:border-[color:var(--accent)]
-                                    hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)]
-                                "
-                                {...(download
-                                    ? { download: "Shrijith_Resume.pdf" }
-                                    : {})}
-                                target={
-                                    link.startsWith("http")
-                                        ? "_blank"
-                                        : "_self"
-                                }
-                                rel={
-                                    link.startsWith("http")
-                                        ? "noopener noreferrer"
-                                        : undefined
-                                }
+                                download={download}
+                                {...(download ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                                className="flex items-center gap-2 py-2 underline-offset-4 hover:underline focus-visible:outline-[var(--on-fill)]"
                             >
-                                {/* Animated top line */}
-                                <div className="absolute left-0 top-0 h-1 w-0 bg-[color:var(--accent)] transition-all duration-300 group-hover:w-full" />
-
-                                {/* Background glow */}
-                                <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                                    <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[color:var(--accent-soft)] blur-3xl" />
-                                </div>
-
-                                <div className="relative flex flex-col gap-5">
-                                    {/* Icon */}
-                                    <motion.div
-                                        whileHover={{
-                                            scale: 1.1,
-                                            rotate: 5,
-                                        }}
-                                        className="
-                                            relative
-                                            flex
-                                            h-14
-                                            w-14
-                                            items-center
-                                            justify-center
-                                            rounded-2xl
-                                            bg-[color:var(--accent-soft)]
-                                            text-[color:var(--accent)]
-                                        "
-                                    >
-                                        <div className="absolute inset-0 rounded-2xl bg-[color:var(--accent)] opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-25" />
-
-                                        <div className="relative">
-                                            {icon}
-                                        </div>
-                                    </motion.div>
-
-                                    {/* Content */}
-                                    <div className="transition-transform duration-300 group-hover:-translate-y-1">
-                                        <h3 className="text-lg font-semibold text-[color:var(--text)]">
-                                            <FormattedMessage id={labelId} />
-                                        </h3>
-
-                                        <p className="mt-2 break-all text-sm leading-6 muted-copy">
-                                            {valueId ? (
-                                                <FormattedMessage id={valueId} />
-                                            ) : (
-                                                value
-                                            )}
-                                        </p>
-                                    </div>
-
-                                    {/* Arrow */}
-                                    <div className="flex justify-end">
-                                        <FaArrowUpRightFromSquare
-                                            className="
-                                                text-[color:var(--accent)]
-                                                opacity-0
-                                                -translate-x-2
-                                                transition-all
-                                                duration-300
-                                                group-hover:translate-x-0
-                                                group-hover:opacity-100
-                                            "
-                                        />
-                                    </div>
-                                </div>
-                            </motion.a>
-                        )
-                    )}
-                </div>
+                                {icon}
+                                <FormattedMessage id={labelId} />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

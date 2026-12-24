@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { useIntl } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 import { FaMoon, FaSun } from "react-icons/fa";
 
 type ThemeMode = 'light' | 'dark';
@@ -9,65 +9,46 @@ type HeadersProps = {
     onToggleTheme: () => void;
 };
 
+const links = [
+    { labelId: "header.nav.projects", href: "#projects" },
+    { labelId: "header.nav.skills", href: "#skills" },
+    { labelId: "header.nav.about", href: "#about" },
+    { labelId: "header.nav.contact", href: "#contact" },
+];
+
 const Headers = ({ theme, onToggleTheme }: HeadersProps): ReactElement => {
     const intl = useIntl();
-    const themeToggleLabel = intl.formatMessage({
-        id: theme === 'light' ? 'header.theme.toDark' : 'header.theme.toLight',
-    });
-    const links = [
-        { labelId: "header.nav.about", target: "about" },
-        { labelId: "header.nav.skills", target: "skills" },
-        { labelId: "header.nav.projects", target: "projects" },
-        { labelId: "header.nav.contact", target: "contact" },
-    ];
 
     return (
-        <header className="sticky top-0 z-50 pt-4">
-            <div className="section-shell">
-                <div className="theme-surface flex flex-col gap-4 rounded-[28px] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]">
+            <div className="section-shell flex h-16 items-center justify-between gap-3">
+                <a href="#top" className="text-lg font-extrabold tracking-tight">
+                    <span className="sm:hidden">PS</span>
+                    <span className="hidden sm:inline"><FormattedMessage id="header.brand.name" /></span>
+                </a>
+
+                <div className="flex items-center gap-3 sm:gap-7">
+                    <nav className="flex gap-3 text-sm font-medium sm:gap-7 sm:text-base">
+                        {links.map(({ labelId, href }) => (
+                            <a
+                                key={labelId}
+                                href={href}
+                                className="py-2 decoration-[var(--fill)] decoration-2 underline-offset-8 hover:underline"
+                            >
+                                <FormattedMessage id={labelId} />
+                            </a>
+                        ))}
+                    </nav>
                     <button
                         type="button"
-                        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-                        className="flex items-center gap-3 text-left"
+                        onClick={onToggleTheme}
+                        aria-label={intl.formatMessage({
+                            id: theme === 'light' ? 'header.theme.toDark' : 'header.theme.toLight',
+                        })}
+                        className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-lg text-[var(--accent)] hover:bg-[var(--surface)]"
                     >
-                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-sm font-semibold text-[color:var(--accent)]">
-                            PS
-                        </span>
-                        <span>
-                            <span className="block text-base font-semibold tracking-tight text-[color:var(--text)]">
-                                {intl.formatMessage({ id: 'header.brand.name' })}
-                            </span>
-                            <span className="block text-sm text-[color:var(--muted)]">
-                                {intl.formatMessage({ id: 'header.brand.tagline' })}
-                            </span>
-                        </span>
+                        {theme === 'light' ? <FaMoon aria-hidden="true" /> : <FaSun aria-hidden="true" />}
                     </button>
-
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <nav className="flex flex-wrap justify-start gap-2 sm:justify-center">
-                            {links.map((item) => (
-                                <button
-                                    key={item.labelId}
-                                    type="button"
-                                    onClick={() => document.getElementById(item.target)?.scrollIntoView({ behavior: 'smooth' })}
-                                    className="rounded-full border border-transparent px-3 py-2 text-sm font-medium text-[color:var(--muted)] transition-colors hover:border-[color:var(--border)] hover:bg-[color:var(--surface-muted)] hover:text-[color:var(--text)]"
-                                >
-                                    {intl.formatMessage({ id: item.labelId })}
-                                </button>
-                            ))}
-                        </nav>
-
-                        <button
-                            type="button"
-                            onClick={onToggleTheme}
-                            aria-label={themeToggleLabel}
-                            aria-pressed={theme === 'dark'}
-                            className="soft-button px-4 py-2 text-sm font-semibold"
-                        >
-                            {theme === 'light' ? <FaMoon aria-hidden="true" /> : <FaSun aria-hidden="true" />}
-                            <span>{themeToggleLabel}</span>
-                        </button>
-                    </div>
                 </div>
             </div>
         </header>

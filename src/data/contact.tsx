@@ -1,35 +1,22 @@
-import {
-    FaEnvelope,
-    FaGithub,
-    FaLinkedin,
-    FaFileDownload,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaFileArrowDown } from "react-icons/fa6";
 
+export const email = "shrijithps89@gmail.com";
 
-export const Contact = [
+export const contactLinks = [
     {
-        icon: <FaEnvelope className="text-2xl" />,
-        labelId: "contact.email.label",
-        value: "shrijithps89@gmail.com",
-        link: "mailto:shrijithps89@gmail.com",
-    },
-    {
-        icon: <FaGithub className="text-2xl" />,
+        icon: <FaGithub aria-hidden="true" />,
         labelId: "contact.github.label",
-        value: "psshrijith",
         link: "https://github.com/psshrijith",
     },
     {
-        icon: <FaLinkedin className="text-2xl" />,
+        icon: <FaLinkedin aria-hidden="true" />,
         labelId: "contact.linkedin.label",
-        value: "psshrijith",
         link: "https://www.linkedin.com/in/psshrijith",
     },
     {
-        icon: <FaFileDownload className="text-2xl" />,
+        icon: <FaFileArrowDown aria-hidden="true" />,
         labelId: "contact.resume.label",
-        valueId: "contact.resume.value",
         link: "/resume.pdf",
-        download: true,
+        download: "Shrijith_Resume.pdf",
     },
-]
+];

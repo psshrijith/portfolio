@@ -2,9 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="src/assets/shrijith.jpg" />
+    <link rel="icon" type="image/jpeg" href="/src/assets/shrijith.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PS Shrijith</title>
+    <meta name="description" content="PS Shrijith, frontend engineer and QA. I build interfaces, then I try to break them." />
+    <title>PS Shrijith | Frontend Engineer and QA</title>
+    <script>
+      // Set the theme before the first paint, so dark mode never flashes light.
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem('portfolio-theme'); } catch (e) { /* storage blocked */ }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,107 +1,97 @@
-// Projects.tsx
-import { type ReactElement, useState } from 'react';
-import { useIntl } from 'react-intl';
-import { FaCode, FaExternalLinkAlt } from 'react-icons/fa';
-import { projectDetails } from '../data/projects';
+import { useState, type ReactElement } from 'react';
+import { FormattedMessage, useIntl } from 'react-intl';
+import { FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6';
+import { featuredProjects, otherProjects } from '../data/projects';
 
-const Projects = (): ReactElement => {
+type FeaturedProject = (typeof featuredProjects)[number];
+
+const FeaturedCard = ({ project, flipped }: { project: FeaturedProject; flipped: boolean }): ReactElement => {
   const intl = useIntl();
-  const [currentImageIndex, setCurrentImageIndex] = useState<Record<number, number>>({});
+  const [activeImage, setActiveImage] = useState(0);
+  const title = intl.formatMessage({ id: project.titleId });
 
-  const renderVisual = (projectIndex:number, projectTitle:string, projectImages:string[]) => {
-    const activeImageIndex = currentImageIndex[projectIndex] ?? 0;
-    const hasImages = projectImages.length > 0;
-
-    return (
-      <div className="space-y-3">
-        <div className="overflow-hidden rounded-[1.5rem] border border-[color:var(--border)] bg-[color:var(--surface-strong)]">
-          {hasImages ? (
-            <img
-              src={projectImages[activeImageIndex]}
-              alt={`${projectTitle} screenshot`}
-              className="aspect-[16/10] w-full object-cover"
-            />
-          ) : (
-            <div className="flex aspect-[16/10] items-center justify-center px-6 text-center">
-              <div>
-                <div className="mb-4 flex justify-center text-4xl text-[color:var(--accent)]"><FaCode /></div>
-                <p className="text-lg font-semibold">{projectTitle}</p>
-                <p className="mt-2 text-sm muted-copy">
-                  {intl.formatMessage({ id: 'projects.emptyPreview' })}
-                </p>
-              </div>
-            </div>
-          )}
+  return (
+    <article id={project.id} className="grid items-center gap-7 lg:grid-cols-12 lg:gap-12">
+      <div className={`lg:col-span-7 ${flipped ? 'lg:order-2' : ''}`}>
+        <div className="rounded-2xl bg-[var(--fill)] p-3 sm:p-6">
+          <img
+            src={project.images[activeImage]}
+            alt={intl.formatMessage({ id: 'projects.screenshot' }, { title })}
+            loading="lazy"
+            className="aspect-[19/10] w-full rounded-lg object-cover object-top"
+          />
         </div>
-
-        {projectImages.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto pb-1">
-            {projectImages.map((img, imgIndex) => (
+        {project.images.length > 1 && (
+          <div className="mt-3 flex gap-3">
+            {project.images.map((image, index) => (
               <button
-                key={imgIndex}
+                key={image}
                 type="button"
-                onClick={() =>
-                  setCurrentImageIndex(prev => ({ ...prev, [projectIndex]: imgIndex }))
-                }
-                className={`h-16 w-24 flex-shrink-0 overflow-hidden rounded-xl border-2 ${
-                  activeImageIndex === imgIndex
-                    ? 'border-[color:var(--accent)]'
-                    : 'border-[color:var(--border)]'
+                onClick={() => setActiveImage(index)}
+                aria-label={intl.formatMessage({ id: 'projects.showScreenshot' }, { number: index + 1 })}
+                aria-pressed={index === activeImage}
+                className={`h-14 w-24 cursor-pointer overflow-hidden rounded-lg border-2 ${
+                  index === activeImage ? 'border-[var(--accent)]' : 'border-[var(--border)]'
                 }`}
               >
-                <img src={img} alt={`${projectTitle} thumbnail ${imgIndex + 1}`} className="h-full w-full object-cover" />
+                <img src={image} alt="" loading="lazy" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
         )}
       </div>
-    );
-  };
 
-  return (
-    <section id="projects" className="section-shell py-2 sm:py-4">
-      <div className="surface-panel p-6 sm:p-8 lg:p-10">
-        <div className="mb-8 max-w-3xl space-y-3">
-          <p className="section-kicker">{intl.formatMessage({ id: 'projects.kicker' })}</p>
-          <h2 className="section-title">{intl.formatMessage({ id: 'projects.title' })}</h2>
-          <p className="muted-copy text-base leading-8">
-            {intl.formatMessage({ id: 'projects.description' })}
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {projectDetails.map((project, index) => {
-            const projectTitle = intl.formatMessage({ id: project.titleId });
-            const projectDescription = intl.formatMessage({ id: project.descriptionId });
-
-            return (
-              <article
-                key={project.titleId}
-                className="surface-card overflow-hidden border border-[color:var(--border)] p-4 transition-all duration-200 hover:-translate-y-1"
-              >
-                {renderVisual(index, projectTitle, project.images)}
-
-                <div className="mt-5 space-y-4">
-                  <h3 className="text-xl font-semibold">{projectTitle}</h3>
-                  <p className="text-sm leading-7 muted-copy">{projectDescription}</p>
-
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="soft-button px-4 py-2 text-sm font-semibold inline-flex items-center gap-2"
-                  >
-                    {intl.formatMessage({ id: 'projects.cta' })}
-                    <FaExternalLinkAlt className="text-xs" />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+      <div className="lg:col-span-5">
+        <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h3>
+        <p className="muted-copy mt-4 text-lg leading-8">
+          <FormattedMessage id={project.descriptionId} />
+        </p>
+        <p className="mt-4 font-mono text-sm text-[var(--accent)]">{project.tech.join(', ')}</p>
+        <a href={project.link} target="_blank" rel="noopener noreferrer" className="button mt-7">
+          <FaGithub aria-hidden="true" />
+          <FormattedMessage id="projects.cta" />
+        </a>
       </div>
-    </section>
+    </article>
   );
 };
+
+const Projects = (): ReactElement => (
+  <section id="projects" className="section-shell py-16 lg:py-24">
+    <h2 className="section-title max-w-3xl">
+      <FormattedMessage id="projects.title" />
+    </h2>
+
+    <div className="mt-12 space-y-16 lg:space-y-24">
+      {featuredProjects.map((project, index) => (
+        <FeaturedCard key={project.id} project={project} flipped={index % 2 === 1} />
+      ))}
+    </div>
+
+    <h3 className="mt-20 text-2xl font-bold tracking-tight">
+      <FormattedMessage id="projects.moreLabel" />
+    </h3>
+    <ul className="mt-5 border-t border-[var(--border)]">
+      {otherProjects.map(({ titleId, descriptionId, link }) => (
+        <li key={titleId} className="border-b border-[var(--border)]">
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-6 md:grid-cols-[14rem_1fr_auto]"
+          >
+            <span className="text-xl font-semibold group-hover:text-[var(--accent)]">
+              <FormattedMessage id={titleId} />
+            </span>
+            <span className="muted-copy order-3 col-span-2 leading-7 md:order-none md:col-span-1">
+              <FormattedMessage id={descriptionId} />
+            </span>
+            <FaArrowUpRightFromSquare aria-hidden="true" className="text-[var(--accent)]" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 export default Projects;
