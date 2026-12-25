@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import Hero from './components/Hero';
 import AboutMe from "./components/AboutMe";
 import Skills from './components/Skills';
+import Activity from './components/Activity';
 import ContactDetails from './components/ContactDetails';
 import Headers from './components/Headers';
 import Projects from './components/Projects';
@@ -90,6 +91,7 @@ function App() {
                 <Hero />
                 <Projects />
                 <Skills />
+                <Activity />
                 <AboutMe />
                 <ContactDetails />
             </main>
