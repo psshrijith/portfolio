@@ -1,7 +1,7 @@
 const skillCategories = [
     {
         titleId: "skills.frontend.title",
-        skills: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Redux-Saga"],
+        skills: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Redux Toolkit", "Redux Saga", "RxDB"],
     },
     {
         titleId: "skills.backend.title",

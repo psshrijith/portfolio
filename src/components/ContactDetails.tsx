@@ -1,11 +1,12 @@
 import { type ReactElement } from "react";
 import { FormattedMessage } from "react-intl";
+import Reveal from "./Reveal";
 import { contactLinks, email } from "../data/contact";
 
 const ContactDetails = (): ReactElement => {
     return (
         <section id="contact" className="bg-[var(--fill)] py-16 text-[var(--on-fill)] lg:py-24">
-            <div className="section-shell">
+            <Reveal className="section-shell">
                 <h2 className="display max-w-4xl">
                     <FormattedMessage id="contact.title" />
                 </h2>
@@ -30,7 +31,7 @@ const ContactDetails = (): ReactElement => {
                         </li>
                     ))}
                 </ul>
-            </div>
+            </Reveal>
         </section>
     );
 };

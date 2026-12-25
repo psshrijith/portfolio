@@ -1,7 +1,26 @@
-import { careerConnectImage, moviesHomePage, moviesGrid } from '../assets';
+import { careerConnectImage, moviesHomePage, moviesGrid, taskFlowBoard } from '../assets';
+
+export type FeaturedProject = {
+    id: string;
+    titleId: string;
+    descriptionId: string;
+    tech: string[];
+    images: string[];
+    link: string;
+    demo?: string; // only for projects that are live
+};
 
 // Projects with screenshots get a large layout.
-export const featuredProjects = [
+export const featuredProjects: FeaturedProject[] = [
+    {
+        id: "taskflow",
+        titleId: "projects.taskflow.title",
+        descriptionId: "projects.taskflow.description",
+        tech: ["React", "TypeScript", "Redux-Saga", "GraphQL", "Supabase", "Jest"],
+        images: [taskFlowBoard],
+        link: "https://github.com/psshrijith/TaskFlow",
+        demo: "https://dummyflow.vercel.app",
+    },
     {
         id: "careerconnect",
         titleId: "projects.careerconnect.title",
